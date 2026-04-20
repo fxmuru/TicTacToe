@@ -1,17 +1,21 @@
+package org.example;
+import java.util.Random;
 public class TicTacToe {
     public static void main(String[] args) {
-        char[][] board = new char[3][3];
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
+        Random random = new Random();
+        int toss = random.nextInt(2);
+        String player1, player2, currentPlayer;
+        if (toss == 0) {
+            player1 = "X";
+            player2 = "O";
+            currentPlayer = "Player 1 starts";
+        } else {
+            player1 = "O";
+            player2 = "X";
+            currentPlayer = "Player 2 starts";
         }
-        System.out.println("Tic-Tac-Toe Board:\n");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print(board[i][j] + " ");
-            }
-            System.out.println(); // move to next row
-        }
+        System.out.println("Player 1: " + player1);
+        System.out.println("Player 2: " + player2);
+        System.out.println(currentPlayer);
     }
 }
